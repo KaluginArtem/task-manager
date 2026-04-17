@@ -51,17 +51,15 @@ describe('TasksService', () => {
   });
 
   describe('findOne', () => {
-    it('должен вернуть задачу если пользователь имеет доступ', async () => {
+    it('should return the task if the user has access', async () => {
       const task = mockTask();
       mockTaskModel.findById.mockReturnValue({
         populate: jest.fn().mockReturnThis(),
         then: jest.fn().mockResolvedValue(task),
         exec: jest.fn().mockResolvedValue(task),
-        // Цепочка populate
         [Symbol.iterator]: undefined,
       });
 
-      // Упрощённый вариант через спай
       jest.spyOn(service, 'findOne').mockResolvedValue(task as any);
       mockProjectsService.findOne.mockResolvedValue({ id: projectId });
 
@@ -71,7 +69,7 @@ describe('TasksService', () => {
   });
 
   describe('remove', () => {
-    it('должен удалить задачу и подзадачи', async () => {
+    it('must delete the task and subtasks', async () => {
       const task = mockTask();
       mockTaskModel.findById.mockResolvedValue(task);
       mockTaskModel.deleteMany.mockResolvedValue({});
@@ -82,7 +80,7 @@ describe('TasksService', () => {
       expect(task.deleteOne).toHaveBeenCalled();
     });
 
-    it('должен выбросить ForbiddenException если не создатель', async () => {
+    it('should throw ForbiddenException if not the creator', async () => {
       const otherUserId = new Types.ObjectId().toString();
       mockTaskModel.findById.mockResolvedValue(mockTask());
 
@@ -91,7 +89,7 @@ describe('TasksService', () => {
   });
 
   describe('getProjectStats', () => {
-    it('должен вернуть агрегированную статистику', async () => {
+    it('should return aggregated statistics', async () => {
       const stats = [{ total: 5, byStatus: [{ status: 'todo', count: 3 }] }];
       mockProjectsService.findOne.mockResolvedValue({ id: projectId });
       mockProjectsService.checkMember.mockReturnValue(undefined);

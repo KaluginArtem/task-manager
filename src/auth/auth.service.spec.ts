@@ -33,7 +33,7 @@ describe('AuthService', () => {
   });
 
   describe('register', () => {
-    it('должен вернуть access_token при успешной регистрации', async () => {
+    it('should return an access_token upon successful registration', async () => {
       mockUsersService.create.mockResolvedValue({ _id: 'user_id', email: 'test@test.com' });
 
       const result = await service.register('John Doe', 'test@test.com', 'password123');
@@ -42,7 +42,7 @@ describe('AuthService', () => {
       expect(mockUsersService.create).toHaveBeenCalledWith('John Doe', 'test@test.com', 'password123');
     });
 
-    it('должен пробросить ConflictException если email занят', async () => {
+    it('should throw a ConflictException if the email is busy', async () => {
       mockUsersService.create.mockRejectedValue(new ConflictException());
 
       await expect(
@@ -52,7 +52,7 @@ describe('AuthService', () => {
   });
 
   describe('login', () => {
-    it('должен вернуть access_token при верных credentials', async () => {
+    it('should return an access_token if the credentials are correct', async () => {
       const hash = await bcrypt.hash('password123', 10);
       mockUsersService.findByEmail.mockResolvedValue({
         _id: 'user_id',
@@ -65,7 +65,7 @@ describe('AuthService', () => {
       expect(result).toEqual({ access_token: 'mock_token' });
     });
 
-    it('должен выбросить UnauthorizedException если пользователь не найден', async () => {
+    it('should throw UnauthorizedException if the user is not found', async () => {
       mockUsersService.findByEmail.mockResolvedValue(null);
 
       await expect(
@@ -73,7 +73,7 @@ describe('AuthService', () => {
       ).rejects.toThrow(UnauthorizedException);
     });
 
-    it('должен выбросить UnauthorizedException при неверном пароле', async () => {
+    it('should throw UnauthorizedException if the password is incorrect', async () => {
       const hash = await bcrypt.hash('correct_password', 10);
       mockUsersService.findByEmail.mockResolvedValue({
         _id: 'user_id',

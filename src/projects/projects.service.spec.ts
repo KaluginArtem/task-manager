@@ -44,7 +44,7 @@ describe('ProjectsService', () => {
   });
 
   describe('findOne', () => {
-    it('должен вернуть проект если пользователь является участником', async () => {
+    it('should return the project if the user is a member', async () => {
       const project = mockProject();
       mockProjectModel.findById.mockResolvedValue(project);
 
@@ -52,7 +52,7 @@ describe('ProjectsService', () => {
       expect(result).toEqual(project);
     });
 
-    it('должен выбросить NotFoundException если проект не найден', async () => {
+    it('should throw NotFoundException if the project is not found', async () => {
       mockProjectModel.findById.mockResolvedValue(null);
 
       await expect(service.findOne(projectId, userId)).rejects.toThrow(NotFoundException);
@@ -67,7 +67,7 @@ describe('ProjectsService', () => {
   });
 
   describe('remove', () => {
-    it('должен удалить проект если пользователь — владелец', async () => {
+    it('should delete the project if the user is the owner', async () => {
       const project = mockProject();
       mockProjectModel.findById.mockResolvedValue(project);
 
@@ -75,7 +75,7 @@ describe('ProjectsService', () => {
       expect(project.deleteOne).toHaveBeenCalled();
     });
 
-    it('должен выбросить ForbiddenException если пользователь не владелец', async () => {
+    it('should throw ForbiddenException if the user is not the owner', async () => {
       const otherUserId = new Types.ObjectId().toString();
       mockProjectModel.findById.mockResolvedValue(mockProject());
 
